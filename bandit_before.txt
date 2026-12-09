@@ -1,0 +1,36 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.3
+Run started:2026-12-06 19:32:09.552636+00:00
+
+Test results:
+>> Issue: [B108:hardcoded_tmp_directory] Probable insecure usage of temp file/directory.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-377 (https://cwe.mitre.org/data/definitions/377.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html
+   Location: ./edge_ws_tts_original.py:27:50
+26	VOICE = sys.argv[1] if len(sys.argv) > 1 else "ur-PK-AsadNeural"
+27	TEXT_FILE = sys.argv[2] if len(sys.argv) > 2 else "/tmp/urdu-sample.txt"
+28	OUT_FILE = sys.argv[3] if len(sys.argv) > 3 else "/home/hatch/workspace/your_files/urdu-voice-sample-asad.mp3"
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 81
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 0
+Files skipped (0):
